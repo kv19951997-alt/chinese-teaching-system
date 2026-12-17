@@ -3,168 +3,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>生詞簡報製作提示詞生成器</title>
+<title>AI 輔助華語備課系統</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0;
   font-family: "Microsoft JhengHei", sans-serif;
   background: #f1f5f9;
-  margin: 0;
-  padding: 30px 15px;
   color: #243447;
 }
-.container {
-  max-width: 750px;
-  margin: auto;
-  background: white;
-  padding: 28px;
-  border-radius: 18px;
-  box-shadow: 0 4px 20px #0001;
-}
-h1 { color: #285b78; text-align: center; }
-p { color: #64748b; text-align: center; }
-label { display: block; margin-top: 18px; font-weight: bold; }
-input, select, textarea {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  margin-top: 8px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 16px;
-}
-button {
-  background: #285b78;
+
+header {
+  background: linear-gradient(135deg,#183b56,#347b8c);
   color: white;
-  border: 0;
-  padding: 13px 20px;
-  margin-top: 20px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-size: 16px;
+  text-align: center;
+  padding: 55px 20px;
 }
-button:hover { background: #17415b; }
-#result {
-  min-height: 180px;
-  background: #f8fafc;
+
+header h1 {
+  font-size: 32px;
+  margin: 0 0 15px;
+}
+
+header p {
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 23px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+.card h3 {
+  color: #245d78;
+}
+
+.card p {
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.card a {
+  display: block;
+  text-align: center;
+  background: #28647d;
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.card a:hover {
+  background: #17465d;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
 }
 </style>
 </head>
+
 <body>
+
+<header>
+<h1>📚 AI 輔助華語備課系統</h1>
+<p>
+結合人工智慧與華語教學專業<br>
+打造更有效率、更有創意的數位備課平台
+</p>
+</header>
+
 <div class="container">
-<h1>📚 生詞簡報製作提示詞生成器</h1>
-<p>AI 輔助華語備課系統｜工具 01</p>
 
-<label>華語學習程度</label>
-<select id="level">
-<option>A1 初級</option>
-<option>A2 基礎級</option>
-<option>B1 中級</option>
-<option>B2 中高級</option>
-</select>
-
-<label>請輸入教學對象</label>
-<input id="audience" placeholder="例如：成人華語學習者">
-
-<label>請輸入生詞（用逗號分隔）</label>
-<textarea id="words" rows="4" placeholder="例如：旅行、機場、行李、護照"></textarea>
-
-<label>簡報頁數</label>
-<select id="pages">
-<option>5 頁</option>
-<option>8 頁</option>
-<option>10 頁</option>
-<option>12 頁</option>
-</select>
-
-<button onclick="generate()">產生簡報提示詞</button>
-<button onclick="copyResult()">複製提示詞</button>
-
-<label>AI 生成結果</label>
-<textarea id="result" rows="12" readonly
-placeholder="產生後，提示詞會顯示在這裡。"></textarea>
+<div class="intro">
+<h2>教學工具中心</h2>
+<p>請選擇需要使用的華語教學輔助工具</p>
 </div>
 
-<script>
-function generate() {
- const level = document.getElementById("level").value;
- const audience = document.getElementById("audience").value;
- const words = document.getElementById("words").value;
- const pages = document.getElementById("pages").value;
+<div class="grid">
 
- if (!words.trim()) {
-   alert("請先輸入生詞！");
-   return;
- }
+<div class="card">
+<h3>📖 01 生詞簡報生成器</h3>
+<p>輸入生詞與學生程度，產生華語生詞簡報提示詞。</p>
+<a href="./chinese_teaching_system/01_vocabulary/index.html">進入工具</a>
+</div>
 
- const prompt = `
-請扮演專業華語教師與教材設計專家。
+<div class="card">
+<h3>📝 02 語法簡報生成器</h3>
+<p>協助教師設計語法解釋、例句與課堂練習。</p>
+<a href="./chinese_teaching_system/02_grammar/index.html">進入工具</a>
+</div>
 
-請為以下學生設計華語生詞教學簡報。
+<div class="card">
+<h3>🖼️ 03 生詞圖片影片生成器</h3>
+<p>設計生詞圖片及教學影片的 AI 生成提示詞。</p>
+<a href="./chinese_teaching_system/03_visual/index.html">進入工具</a>
+</div>
 
-學生程度：${level}
-教學對象：${audience || "華語學習者"}
-教學生詞：${words}
-簡報頁數：${pages}
+<div class="card">
+<h3>📚 04 教材比對資料庫</h3>
+<p>提供華語程度查詢欄位及官方教材參考資源。</p>
+<a href="./chinese_teaching_system/04_textbook/index.html">進入工具</a>
+</div>
 
-請依序設計：
-1. 課程目標
-2. 每個生詞的詞性與中文解釋
-3. 適合程度的例句
-4. 生活情境與圖片建議
-5. 學生容易犯的錯誤
-6. 課堂互動練習
-7. 課後複習活動
+<div class="card">
+<h3>🗣️ 05 Information Gap</h3>
+<p>設計資訊差口說活動，促進學生互動溝通。</p>
+<a href="./chinese_teaching_system/05_information_gap/index.html">進入工具</a>
+</div>
 
-請使用繁體中文，內容符合學生程度，
-並以清楚、適合教學的簡報格式呈現。
-`;
+<div class="card">
+<h3>💬 06 情境會話教練</h3>
+<p>設計生活情境對話與角色扮演練習。</p>
+<a href="./chinese_teaching_system/06_speaking/index.html">進入工具</a>
+</div>
 
- document.getElementById("result").value = prompt.trim();
-}
+<div class="card">
+<h3>✍️ 07 作文批改助手</h3>
+<p>協助教師分析華語作文錯誤與修改方向。</p>
+<a href="./chinese_teaching_system/07_writing/index.html">進入工具</a>
+</div>
 
-function copyResult() {
- const result = document.getElementById("result");
- if (!result.value) {
-   alert("請先產生提示詞！");
-   return;
- }
- result.select();
- document.execCommand("copy");
- alert("已複製提示詞！");
-}
-</script>
+<div class="card">
+<h3>🈶 08 漢字學習小幫手</h3>
+<p>提供漢字字義、部首、造詞與教學練習提示詞。</p>
+<a href="./chinese_teaching_system/08_characters/index.html">進入工具</a>
+</div>
+
+</div>
+</div>
+
+<footer>
+AI 輔助華語備課系統｜華語教學數位創新專題
+</footer>
+
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-w
