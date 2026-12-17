@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 輔助華語備課系統</title>
+<title>01 生詞簡報生成器</title>
 
 <style>
 * {
@@ -21,12 +22,12 @@ header {
   background: linear-gradient(135deg,#183b56,#347b8c);
   color: white;
   text-align: center;
-  padding: 55px 20px;
+  padding: 40px 20px;
 }
 
 header h1 {
-  font-size: 32px;
-  margin: 0 0 15px;
+  margin: 0 0 12px;
+  font-size: 30px;
 }
 
 header p {
@@ -34,51 +35,74 @@ header p {
 }
 
 .container {
-  max-width: 1050px;
+  max-width: 850px;
   margin: 35px auto;
   padding: 0 18px;
 }
 
-.intro {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 18px;
-}
-
 .card {
   background: white;
-  padding: 23px;
+  padding: 25px;
+  margin-bottom: 22px;
   border-radius: 15px;
   box-shadow: 0 3px 12px #00000010;
 }
 
-.card h3 {
+h2 {
   color: #245d78;
+  margin-top: 0;
 }
 
-.card p {
-  color: #64748b;
+label {
+  display: block;
+  font-weight: bold;
+  margin: 18px 0 8px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
   line-height: 1.7;
 }
 
-.card a {
-  display: block;
-  text-align: center;
-  background: #28647d;
-  color: white;
-  text-decoration: none;
-  padding: 12px;
+button {
+  border: none;
   border-radius: 8px;
-  margin-top: 16px;
+  padding: 13px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 15px;
 }
 
-.card a:hover {
+.primary {
+  background: #28647d;
+  color: white;
+  width: 100%;
+}
+
+.primary:hover {
   background: #17465d;
+}
+
+.secondary {
+  background: #e2e8f0;
+  color: #243447;
+  margin-right: 8px;
+}
+
+#result {
+  min-height: 260px;
+  background: #f8fafc;
 }
 
 footer {
@@ -92,76 +116,190 @@ footer {
 <body>
 
 <header>
-<h1>📚 AI 輔助華語備課系統</h1>
+<h1>📖 01 生詞簡報生成器</h1>
 <p>
-結合人工智慧與華語教學專業<br>
-打造更有效率、更有創意的數位備課平台
+AI 輔助華語教學工具<br>
+輸入生詞，快速設計專業華語教學簡報
 </p>
 </header>
 
 <div class="container">
 
-<div class="intro">
-<h2>教學工具中心</h2>
-<p>請選擇需要使用的華語教學輔助工具</p>
-</div>
-
-<div class="grid">
-
 <div class="card">
-<h3>📖 01 生詞簡報生成器</h3>
-<p>輸入生詞與學生程度，產生華語生詞簡報提示詞。</p>
-<a href="./chinese_teaching_system/01_vocabulary/index.html">進入工具</a>
-</div>
 
-<div class="card">
-<h3>📝 02 語法簡報生成器</h3>
-<p>協助教師設計語法解釋、例句與課堂練習。</p>
-<a href="./chinese_teaching_system/02_grammar/index.html">進入工具</a>
-</div>
+<h2>一、生詞資料設定</h2>
 
-<div class="card">
-<h3>🖼️ 03 生詞圖片影片生成器</h3>
-<p>設計生詞圖片及教學影片的 AI 生成提示詞。</p>
-<a href="./chinese_teaching_system/03_visual/index.html">進入工具</a>
-</div>
+<label for="words">請輸入華語生詞</label>
+<textarea id="words" placeholder="例如：
+蘋果
+學校
+朋友
+旅行
+環境"></textarea>
 
-<div class="card">
-<h3>📚 04 教材比對資料庫</h3>
-<p>提供華語程度查詢欄位及官方教材參考資源。</p>
-<a href="./chinese_teaching_system/04_textbook/index.html">進入工具</a>
-</div>
+<label for="level">學生華語程度</label>
+<select id="level">
+<option value="初級（A1-A2）">初級（A1-A2）</option>
+<option value="中級（B1-B2）">中級（B1-B2）</option>
+<option value="高級（C1-C2）">高級（C1-C2）</option>
+</select>
 
-<div class="card">
-<h3>🗣️ 05 Information Gap</h3>
-<p>設計資訊差口說活動，促進學生互動溝通。</p>
-<a href="./chinese_teaching_system/05_information_gap/index.html">進入工具</a>
-</div>
+<label for="theme">教學主題</label>
+<input id="theme" type="text" placeholder="例如：日常生活、校園、飲食、旅遊">
 
-<div class="card">
-<h3>💬 06 情境會話教練</h3>
-<p>設計生活情境對話與角色扮演練習。</p>
-<a href="./chinese_teaching_system/06_speaking/index.html">進入工具</a>
+<label for="slides">簡報頁數</label>
+<select id="slides">
+<option value="8">8頁</option>
+<option value="10" selected>10頁</option>
+<option value="12">12頁</option>
+<option value="15">15頁</option>
+<option value="20">20頁</option>
+</select>
+
+<button class="primary" onclick="generatePrompt()">
+✨ 生成生詞簡報提示詞
+</button>
+
 </div>
 
 <div class="card">
-<h3>✍️ 07 作文批改助手</h3>
-<p>協助教師分析華語作文錯誤與修改方向。</p>
-<a href="./chinese_teaching_system/07_writing/index.html">進入工具</a>
+
+<h2>二、AI 簡報生成結果</h2>
+
+<p>以下內容可以複製到 ChatGPT 或其他 AI 工具，製作華語教學簡報。</p>
+
+<textarea id="result" placeholder="按下上方生成按鈕後，簡報提示詞會出現在這裡。"></textarea>
+
+<button class="primary" onclick="copyResult()">
+📋 複製生成內容
+</button>
+
+<button class="secondary" onclick="clearAll()">
+清除資料
+</button>
+
+<p id="message" style="color:#16804a;"></p>
+
 </div>
 
-<div class="card">
-<h3>🈶 08 漢字學習小幫手</h3>
-<p>提供漢字字義、部首、造詞與教學練習提示詞。</p>
-<a href="./chinese_teaching_system/08_characters/index.html">進入工具</a>
-</div>
-
-</div>
 </div>
 
 <footer>
-AI 輔助華語備課系統｜華語教學數位創新專題
+AI 輔助華語備課系統｜01 生詞簡報生成器
 </footer>
+
+<script>
+
+function generatePrompt() {
+
+  const words = document.getElementById("words").value.trim();
+  const level = document.getElementById("level").value;
+  const theme = document.getElementById("theme").value.trim() || "日常生活";
+  const slides = document.getElementById("slides").value;
+
+  if (!words) {
+    alert("請先輸入至少一個華語生詞！");
+    return;
+  }
+
+  const prompt = `
+你是一位專業的華語教師、教材設計師與簡報設計師。
+
+請根據以下資料，製作一份適合華語學習者的生詞教學簡報。
+
+【教學基本資料】
+
+生詞：
+${words}
+
+學生程度：
+${level}
+
+教學主題：
+${theme}
+
+簡報頁數：
+${slides} 頁
+
+【簡報設計要求】
+
+1. 使用繁體中文。
+2. 語言難度符合學生程度。
+3. 每個生詞提供：
+   - 正確注音
+   - 詞性
+   - 詞語解釋
+   - 英文翻譯
+   - 常見搭配詞
+   - 實用例句
+   - 生活情境
+4. 提供清楚易懂的例句。
+5. 加入適合學生程度的圖片建議。
+6. 設計互動式課堂練習。
+7. 加入選擇題、填空題或配對練習。
+8. 最後提供答案及教學重點整理。
+
+【簡報結構】
+
+第一頁：課程標題與學習目標。
+第二頁：主題情境導入。
+第三至中間頁：生詞教學與例句。
+後續頁面：圖片情境及生詞應用。
+倒數第二頁：課堂互動練習。
+最後一頁：重點整理與課後複習。
+
+【視覺設計】
+
+採用清楚、活潑、專業的華語教學簡報風格。
+使用適合教學的配色。
+每頁文字不要過多。
+適度加入圖片、圖示及情境插圖。
+
+請直接依照上述要求，逐頁產出完整簡報內容。
+每頁都要有標題、教學內容、例句及視覺設計建議。
+  `.trim();
+
+  document.getElementById("result").value = prompt;
+
+  document.getElementById("message").textContent =
+    "已成功產生生詞簡報提示詞！";
+
+}
+
+async function copyResult() {
+
+  const result = document.getElementById("result");
+
+  if (!result.value.trim()) {
+    alert("請先生成簡報提示詞！");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(result.value);
+    document.getElementById("message").textContent =
+      "複製成功！可以貼到 ChatGPT 使用。";
+  } catch (error) {
+    result.select();
+    document.execCommand("copy");
+    document.getElementById("message").textContent =
+      "已嘗試複製，請確認剪貼簿內容。";
+  }
+
+}
+
+function clearAll() {
+
+  document.getElementById("words").value = "";
+  document.getElementById("theme").value = "";
+  document.getElementById("result").value = "";
+  document.getElementById("level").selectedIndex = 0;
+  document.getElementById("slides").value = "10";
+  document.getElementById("message").textContent = "";
+
+}
+
+</script>
 
 </body>
 </html>
