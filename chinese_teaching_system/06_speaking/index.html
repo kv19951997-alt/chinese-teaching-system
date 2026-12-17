@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語情境會話教練</title>
+<style>
+body {
+ font-family: "Microsoft JhengHei", sans-serif;
+ background: #f5f3ff;
+ padding: 25px 15px;
+ color: #333;
+}
+.container {
+ max-width: 800px;
+ margin: auto;
+ background: white;
+ padding: 28px;
+ border-radius: 18px;
+ box-shadow: 0 4px 20px #0001;
+}
+h1 { color: #7046a5; text-align: center; }
+p { text-align: center; color: #64748b; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, select, textarea {
+ box-sizing: border-box;
+ width: 100%;
+ padding: 12px;
+ margin-top: 8px;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ font-size: 16px;
+}
+button {
+ background: #7046a5;
+ color: white;
+ border: 0;
+ padding: 13px 20px;
+ margin-top: 20px;
+ border-radius: 9px;
+ cursor: pointer;
+ font-size: 16px;
+}
+#result { background: #faf7ff; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>💬 華語情境會話教練</h1>
+<p>AI 輔助華語備課系統｜自創工具 A</p>
+
+<label>學生程度</label>
+<select id="level">
+<option>A1 初級</option>
+<option>A2 基礎級</option>
+<option>B1 中級</option>
+<option>B2 中高級</option>
+</select>
+
+<label>選擇生活情境</label>
+<select id="scene">
+<option>餐廳點餐</option>
+<option>購物買東西</option>
+<option>問路與交通</option>
+<option>醫院看病</option>
+<option>租屋與住宿</option>
+<option>朋友聊天</option>
+<option>求職面試</option>
+</select>
+
+<label>設定角色</label>
+<input id="role" placeholder="例如：學生是顧客，老師是店員">
+
+<label>教學目標</label>
+<input id="goal" placeholder="例如：練習點餐與詢問價格">
+
+<button onclick="generate()">產生會話練習提示詞</button>
+<button onclick="copyResult()">複製提示詞</button>
+
+<label>生成結果</label>
+<textarea id="result" rows="18" readonly
+placeholder="會話練習提示詞會顯示在這裡"></textarea>
+</div>
+
+<script>
+function generate() {
+ const level = document.getElementById("level").value;
+ const scene = document.getElementById("scene").value;
+ const role = document.getElementById("role").value;
+ const goal = document.getElementById("goal").value;
+
+ const prompt = `
+請扮演專業華語教師及口語教材設計師。
+
+請設計一份華語情境會話教學活動。
+
+學生程度：${level}
+生活情境：${scene}
+角色設定：${role || "學生與情境中的服務人員"}
+教學目標：${goal || "提升日常溝通能力"}
+
+請提供：
+1. 情境背景介紹
+2. 重要生詞及詞語
+3. 實用語法句型
+4. 情境示範對話（至少8句）
+5. 學生角色扮演任務
+6. 可以延伸的追問問題
+7. 常見錯誤及修正建議
+8. 教師評量表
+
+請使用自然、實用的繁體中文，
+並符合華語學習者程度。
+`;
+
+ document.getElementById("result").value = prompt.trim();
+}
+
+function copyResult() {
+ const result = document.getElementById("result");
+ if (!result.value) {
+  alert("請先產生提示詞！");
+  return;
+ }
+ result.select();
+ document.execCommand("copy");
+ alert("已複製提示詞！");
+}
+</script>
+</body>
+</html>

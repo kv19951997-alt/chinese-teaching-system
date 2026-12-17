@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漢字學習小幫手</title>
+<style>
+body {
+ font-family: "Microsoft JhengHei", sans-serif;
+ background: #f0fdf4;
+ padding: 25px 15px;
+ color: #243447;
+}
+.container {
+ max-width: 800px;
+ margin: auto;
+ background: white;
+ padding: 28px;
+ border-radius: 18px;
+ box-shadow: 0 4px 20px #0001;
+}
+h1 { color: #23834d; text-align: center; }
+p { text-align: center; color: #64748b; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, select, textarea {
+ box-sizing: border-box;
+ width: 100%;
+ padding: 12px;
+ margin-top: 8px;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ font-size: 16px;
+}
+button {
+ background: #23834d;
+ color: white;
+ border: 0;
+ padding: 13px 20px;
+ margin-top: 20px;
+ border-radius: 9px;
+ cursor: pointer;
+ font-size: 16px;
+}
+#result { background: #f0fdf4; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🈶 漢字學習小幫手</h1>
+<p>AI 輔助華語備課系統｜自創工具 C</p>
+
+<label>學生程度</label>
+<select id="level">
+<option>A1 初級</option>
+<option>A2 基礎級</option>
+<option>B1 中級</option>
+<option>B2 中高級</option>
+</select>
+
+<label>請輸入漢字</label>
+<input id="word" placeholder="例如：學、好、家、愛">
+
+<label>學習重點</label>
+<select id="focus">
+<option>字義與部首</option>
+<option>造詞與例句</option>
+<option>漢字結構</option>
+<option>綜合學習</option>
+</select>
+
+<label>其他需求</label>
+<textarea id="needs" rows="3"
+placeholder="例如：適合初級學生，使用簡單例句"></textarea>
+
+<button onclick="generate()">產生漢字教學提示詞</button>
+<button onclick="copyResult()">複製提示詞</button>
+
+<label>生成結果</label>
+<textarea id="result" rows="18" readonly
+placeholder="提示詞將顯示在這裡"></textarea>
+</div>
+
+<script>
+function generate() {
+ const level = document.getElementById("level").value;
+ const word = document.getElementById("word").value.trim();
+ const focus = document.getElementById("focus").value;
+ const needs = document.getElementById("needs").value;
+
+ if (!word) {
+  alert("請輸入漢字！");
+  return;
+ }
+
+ const prompt = `
+請扮演專業華語教師與漢字教學專家。
+
+學生程度：${level}
+學習漢字：${word}
+學習重點：${focus}
+其他需求：${needs || "無"}
+
+請設計一份漢字教學教材，包含：
+
+1. 漢字的基本字義
+2. 正確的部首資訊
+3. 漢字結構與組成
+4. 常見詞語與搭配
+5. 三個生活化例句
+6. 學習者容易混淆的字
+7. 記憶漢字的小技巧
+8. 課堂練習題
+9. 課後複習活動
+
+請使用繁體中文，
+內容符合學生程度。
+若部首或字源有不確定之處，請明確標示，
+不要自行猜測。
+`;
+
+ document.getElementById("result").value = prompt.trim();
+}
+
+function copyResult() {
+ const result = document.getElementById("result");
+ if (!result.value) {
+  alert("請先產生提示詞！");
+  return;
+ }
+ result.select();
+ document.execCommand("copy");
+ alert("已複製提示詞！");
+}
+</script>
+</body>
+</html>

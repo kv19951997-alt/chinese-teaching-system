@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞圖片與影片生成器</title>
+<style>
+body {
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #fff7ed;
+  padding: 25px 15px;
+  color: #374151;
+}
+.container {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px #0001;
+}
+h1 { color: #c45b20; text-align: center; }
+p { text-align: center; color: #64748b; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, select, textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #c45b20;
+  color: white;
+  border: 0;
+  padding: 13px 20px;
+  margin-top: 20px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 16px;
+}
+#result { background: #fffaf5; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🖼️ 生詞圖片／影片生成器</h1>
+<p>AI 輔助華語備課系統｜工具 03</p>
+
+<label>華語學習程度</label>
+<select id="level">
+<option>A1 初級</option>
+<option>A2 基礎級</option>
+<option>B1 中級</option>
+<option>B2 中高級</option>
+</select>
+
+<label>教學對象</label>
+<input id="audience" placeholder="例如：成人華語學習者">
+
+<label>請輸入生詞</label>
+<input id="word" placeholder="例如：火車">
+
+<label>選擇生成內容</label>
+<select id="type">
+<option>教學圖片</option>
+<option>教學影片</option>
+<option>圖片與影片</option>
+</select>
+
+<button onclick="generate()">產生 AI 提示詞</button>
+<button onclick="copyResult()">複製提示詞</button>
+
+<label>生成結果</label>
+<textarea id="result" rows="15" readonly
+placeholder="提示詞將顯示在這裡"></textarea>
+</div>
+
+<script>
+function generate() {
+ const level = document.getElementById("level").value;
+ const audience = document.getElementById("audience").value;
+ const word = document.getElementById("word").value;
+ const type = document.getElementById("type").value;
+
+ if (!word.trim()) {
+   alert("請先輸入生詞！");
+   return;
+ }
+
+ const prompt = `
+請扮演專業華語教師與 AI 教材設計師。
+
+教學對象：${audience || "華語學習者"}
+學生程度：${level}
+教學生詞：${word}
+需要的素材：${type}
+
+請為這個生詞設計適合華語教學的視覺教材。
+
+一、圖片或影片內容
+請設計清楚、真實、容易理解的生活情境。
+
+二、畫面描述
+說明人物、場景、動作及物品。
+
+三、教學重點
+解釋圖片或影片如何幫助學生理解生詞。
+
+四、華語例句
+提供三個符合學生程度的例句。
+
+五、課堂活動
+設計一個可以讓學生使用這個生詞的互動活動。
+
+請使用繁體中文，內容符合學生程度。
+`;
+
+ document.getElementById("result").value = prompt.trim();
+}
+
+function copyResult() {
+ const result = document.getElementById("result");
+ if (!result.value) {
+   alert("請先產生提示詞！");
+   return;
+ }
+ result.select();
+ document.execCommand("copy");
+ alert("已複製提示詞！");
+}
+</script>
+</body>
+</html>

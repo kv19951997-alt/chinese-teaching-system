@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語作文批改助手</title>
+<style>
+body {
+ font-family: "Microsoft JhengHei", sans-serif;
+ background: #fff1f2;
+ padding: 25px 15px;
+ color: #333;
+}
+.container {
+ max-width: 800px;
+ margin: auto;
+ background: white;
+ padding: 28px;
+ border-radius: 18px;
+ box-shadow: 0 4px 20px #0001;
+}
+h1 { color: #be4565; text-align: center; }
+p { text-align: center; color: #64748b; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, select, textarea {
+ box-sizing: border-box;
+ width: 100%;
+ padding: 12px;
+ margin-top: 8px;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ font-size: 16px;
+}
+button {
+ background: #be4565;
+ color: white;
+ border: 0;
+ padding: 13px 20px;
+ margin-top: 20px;
+ border-radius: 9px;
+ cursor: pointer;
+ font-size: 16px;
+}
+#result { background: #fff8fa; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>✍️ 華語作文批改與改寫助手</h1>
+<p>AI 輔助華語備課系統｜自創工具 B</p>
+
+<label>學生程度</label>
+<select id="level">
+<option>A1 初級</option>
+<option>A2 基礎級</option>
+<option>B1 中級</option>
+<option>B2 中高級</option>
+</select>
+
+<label>作文主題</label>
+<input id="topic" placeholder="例如：我的週末生活">
+
+<label>學生作文內容</label>
+<textarea id="essay" rows="7" placeholder="請貼上學生的作文內容"></textarea>
+
+<label>批改重點</label>
+<select id="focus">
+<option>全面批改</option>
+<option>語法錯誤</option>
+<option>詞彙使用</option>
+<option>句子通順度</option>
+<option>文章結構</option>
+</select>
+
+<button onclick="generate()">產生批改提示詞</button>
+<button onclick="copyResult()">複製提示詞</button>
+
+<label>AI 批改結果提示詞</label>
+<textarea id="result" rows="18" readonly
+placeholder="批改提示詞會顯示在這裡"></textarea>
+</div>
+
+<script>
+function generate() {
+ const level = document.getElementById("level").value;
+ const topic = document.getElementById("topic").value;
+ const essay = document.getElementById("essay").value;
+ const focus = document.getElementById("focus").value;
+
+ if (!essay.trim()) {
+  alert("請先輸入作文內容！");
+  return;
+ }
+
+ const prompt = `
+請扮演具有華語教學經驗的作文教師。
+
+學生程度：${level}
+作文主題：${topic || "未指定"}
+批改重點：${focus}
+
+學生作文：
+${essay}
+
+請按照以下方式批改：
+
+1. 整體內容評語
+2. 找出錯誤的句子
+3. 說明錯誤原因
+4. 提供正確修改版本
+5. 解釋相關語法
+6. 提供適合程度的詞彙建議
+7. 保留學生原本想表達的意思
+8. 提供一篇修改後的完整作文
+
+請使用鼓勵性的語氣，
+以繁體中文解釋，避免使用超出學生程度的語法。
+`;
+
+ document.getElementById("result").value = prompt.trim();
+}
+
+function copyResult() {
+ const result = document.getElementById("result");
+ if (!result.value) {
+  alert("請先產生批改提示詞！");
+  return;
+ }
+ result.select();
+ document.execCommand("copy");
+ alert("已複製提示詞！");
+}
+</script>
+</body>
+</html>

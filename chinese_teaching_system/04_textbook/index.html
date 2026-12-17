@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語教材比對資料庫</title>
+<style>
+body {
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #eff6ff;
+  padding: 25px 15px;
+  color: #243447;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px #0001;
+}
+h1 { color: #2563a6; text-align: center; }
+p { text-align: center; color: #64748b; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #2563a6;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  margin-top: 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.result {
+  background: #f0f7ff;
+  padding: 15px;
+  margin-top: 18px;
+  border-radius: 10px;
+  line-height: 1.8;
+}
+a { color: #2563a6; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📚 華語教材比對資料庫</h1>
+<p>AI 輔助華語備課系統｜工具 04</p>
+
+<label>搜尋類型</label>
+<select id="type">
+<option>生詞</option>
+<option>語法</option>
+</select>
+
+<label>學習程度</label>
+<select id="level">
+<option>A1 初級</option>
+<option>A2 基礎級</option>
+<option>B1 中級</option>
+<option>B2 中高級</option>
+</select>
+
+<label>輸入查詢內容</label>
+<input id="keyword" placeholder="例如：旅行">
+
+<button onclick="search()">查詢教材參考</button>
+
+<div id="result" class="result">
+請輸入查詢內容。
+</div>
+
+<div class="result">
+<strong>📖 官方參考資源</strong>
+<p>
+<a href="https://coct.naer.edu.tw/" target="_blank">
+國家教育研究院華語文語料庫及相關資源
+</a>
+</p>
+<p>
+<a href="https://tocfl.edu.tw/" target="_blank">
+華語文能力測驗官方網站
+</a>
+</p>
+</div>
+</div>
+
+<script>
+function search() {
+ const type = document.getElementById("type").value;
+ const level = document.getElementById("level").value;
+ const keyword = document.getElementById("keyword").value.trim();
+
+ if (!keyword) {
+   alert("請輸入查詢內容！");
+   return;
+ }
+
+ document.getElementById("result").innerHTML =
+ "<strong>查詢項目：</strong>" + type +
+ "<br><strong>查詢內容：</strong>" + escapeHTML(keyword) +
+ "<br><strong>選擇程度：</strong>" + level +
+ "<br><br>目前這是備課參考紀錄，尚未連接官方教材比對資料。"+
+ "<br>請使用下方官方資源進一步核對程度與教材內容。";
+}
+
+function escapeHTML(value) {
+ return value.replace(/[&<>"']/g, function(char) {
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"}[char];
+ });
+}
+</script>
+</body>
+</html>

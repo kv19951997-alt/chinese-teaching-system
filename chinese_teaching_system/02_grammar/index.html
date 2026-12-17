@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語法點簡報提示詞生成器</title>
+<style>
+body {
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #eef2ff;
+  padding: 25px 15px;
+  color: #243447;
+}
+.container {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px #0001;
+}
+h1 { color: #5145a5; text-align: center; }
+p { text-align: center; color: #64748b; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, select, textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #5145a5;
+  color: white;
+  border: 0;
+  padding: 13px 20px;
+  margin-top: 20px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 16px;
+}
+#result { background: #f8fafc; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📖 語法點簡報提示詞生成器</h1>
+<p>AI 輔助華語備課系統｜工具 02</p>
+
+<label>華語學習程度</label>
+<select id="level">
+<option>A1 初級</option>
+<option>A2 基礎級</option>
+<option>B1 中級</option>
+<option>B2 中高級</option>
+</select>
+
+<label>教學對象</label>
+<input id="audience" placeholder="例如：成人華語學習者">
+
+<label>請輸入語法點</label>
+<input id="grammar" placeholder="例如：因為……所以……">
+
+<label>簡報頁數</label>
+<select id="pages">
+<option>5 頁</option>
+<option>8 頁</option>
+<option>10 頁</option>
+<option>12 頁</option>
+</select>
+
+<button onclick="generate()">產生簡報提示詞</button>
+<button onclick="copyResult()">複製提示詞</button>
+
+<label>AI 生成結果</label>
+<textarea id="result" rows="14" readonly
+placeholder="產生後會顯示在這裡"></textarea>
+</div>
+
+<script>
+function generate() {
+ const level = document.getElementById("level").value;
+ const audience = document.getElementById("audience").value;
+ const grammar = document.getElementById("grammar").value;
+ const pages = document.getElementById("pages").value;
+
+ if (!grammar.trim()) {
+   alert("請先輸入語法點！");
+   return;
+ }
+
+ const prompt = `
+請扮演專業華語教師與教材設計專家。
+
+請設計一份華語語法教學簡報。
+
+學生程度：${level}
+教學對象：${audience || "華語學習者"}
+教學語法：${grammar}
+簡報頁數：${pages}
+
+請包含：
+1. 教學目標
+2. 語法結構與使用規則
+3. 白話中文解釋
+4. 正確例句及錯誤示範
+5. 常見學習者錯誤
+6. 生活情境對話
+7. 引導式練習
+8. 課堂活動與課後作業
+
+請使用繁體中文，內容符合學生程度，
+並提供清楚、容易理解的教學簡報架構。
+`;
+
+ document.getElementById("result").value = prompt.trim();
+}
+
+function copyResult() {
+ const result = document.getElementById("result");
+ if (!result.value) {
+   alert("請先產生提示詞！");
+   return;
+ }
+ result.select();
+ document.execCommand("copy");
+ alert("已複製提示詞！");
+}
+</script>
+</body>
+</html>
